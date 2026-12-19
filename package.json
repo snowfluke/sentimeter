@@ -19,7 +19,7 @@
     "job:morning": "bun run src/jobs/daily-analysis.ts --schedule=morning",
     "job:evening": "bun run src/jobs/daily-analysis.ts --schedule=evening",
     "db:migrate": "bun run src/lib/database/migrate.ts",
-    "typecheck": "bunx tsc --noEmit && bunx tsc --noEmit --project web/tsconfig.json"
+    "typecheck": "bun check && bun check -p web"
   },
   "dependencies": {
     "cheerio": "^1.0.0",

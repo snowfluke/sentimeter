@@ -24,10 +24,10 @@ jobs:
         run: bun install --cwd web
 
       - name: Type check backend
-        run: bunx tsc --noEmit
+        run: bun check --no-script
 
       - name: Type check frontend
-        run: bunx tsc --noEmit --project web/tsconfig.json
+        run: bun check --no-script -p web
 
   build-docker:
     name: Build Docker Image

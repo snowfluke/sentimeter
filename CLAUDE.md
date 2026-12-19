@@ -1,7 +1,7 @@
 # AI Agent Instructions
 
 > **CRITICAL**: These rules are NON-NEGOTIABLE. Context compaction does not exempt you.
-> Re-read this file if context was truncated. Run `bunx tsc --noEmit` before completing ANY task.
+> Re-read this file if context was truncated. Run `bun check` before completing ANY task.
 
 ## Skills (Load with `skill` tool)
 
@@ -64,7 +64,7 @@ Bun auto-loads `.env` - no dotenv needed.
 ## Verification Commands (RUN BEFORE COMPLETING TASK)
 
 ```bash
-bunx tsc --noEmit    # Type check - MUST PASS
+bun check            # Type check - MUST PASS
 ```
 
 ## Code Discovery Protocol
@@ -133,7 +133,7 @@ Tests must:
 
 **AFTER COMPLETING A TASK:**
 
-1. Run verification (`bunx tsc --noEmit && bun run build`)
+1. Run verification (`bun check && bun run build`)
 2. If successful, AUTOMATICALLY load the `git-commit` skill
 3. Perform the commit without waiting for user prompt
 4. Report the commit hash and message to the user
@@ -177,7 +177,7 @@ If context was compacted, verify:
 
 - [ ] Read this file completely
 - [ ] Understand module structure from `src/lib/*/index.ts` headers
-- [ ] Run `bunx tsc --noEmit` before changes
+- [ ] Run `bun check` before changes
 - [ ] Run `bun run build` after changes
 - [ ] Check file line counts - split if > 250
 
@@ -186,7 +186,7 @@ If context was compacted, verify:
 ```bash
 # Development
 bun run dev              # Start dev server
-bunx tsc --noEmit        # Type check
+bun check                # Type check
 
 # File structure check
 wc -l src/lib/**/*.ts | sort -n      # Find large files

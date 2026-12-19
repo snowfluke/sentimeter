@@ -53,5 +53,5 @@ export { ... } from "./<module>-impl";
 6. **Verify**
 
 ```bash
-bunx tsc --noEmit && bun run build
+bun check && bun run build
 ```

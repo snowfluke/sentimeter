@@ -279,7 +279,7 @@ The analysis pipeline runs in 5 sequential steps:
 
 ## Prerequisites
 
-- Bun v1.0 or later (https://bun.sh)
+- Bun v1.5 or later (https://bun.sh)
 - Antigravity Manager running locally (OpenAI-compatible LLM proxy)
 
 ## Installation
@@ -634,10 +634,10 @@ Active predictions are monitored for status changes:
 
 ```bash
 # Backend
-bunx tsc --noEmit
+bun check
 
 # Frontend
-bunx tsc --noEmit --project web/tsconfig.json
+bun check -p web
 
 ```
 ## Production Deployment
