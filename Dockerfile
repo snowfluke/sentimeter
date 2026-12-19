@@ -1,5 +1,5 @@
 # Stage 1: Build frontend
-FROM oven/bun:1 AS frontend-builder
+FROM oven/bun:1.5.0 AS frontend-builder
 
 WORKDIR /app/web
 
@@ -16,7 +16,7 @@ COPY web/ ./
 RUN bun run build
 
 # Stage 2: Build backend
-FROM oven/bun:1 AS backend-builder
+FROM oven/bun:1.5.0 AS backend-builder
 
 WORKDIR /app
 
@@ -31,7 +31,7 @@ COPY src/ ./src/
 COPY tsconfig.json ./
 
 # Stage 3: Production image
-FROM oven/bun:1-slim AS production
+FROM oven/bun:1.5.0-slim AS production
 
 WORKDIR /app
 
